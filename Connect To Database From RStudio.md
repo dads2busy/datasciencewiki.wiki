@@ -1,5 +1,4 @@
-====== Connect to Database from RStudio ======
-==== Create a connection file to include in all of your database code (saves some time) ====
+#### Create a connection file to include in all of your database code (saves some time) 
 
   * description: basic connection to and query of the PostgreSQL database, use this as a source file R source code files.
   * created: 9/19/2014
@@ -22,7 +21,7 @@ con <- dbConnect(drv, dbname="sampleDb", host="localhost", port=5432
     , user="aaron", password="aaron")
 </code>
 
-==== View for all tables in the connected database ====
+#### View for all tables in the connected database 
 
   * description: get all tables (with schemas) of current database
   * created: 9/19/2014
@@ -49,7 +48,7 @@ dbTables <- dbGetQuery(con, sql)
 View(dbTables)
 </code>
 
-==== View all columns in a given table ====
+###View all columns in a given table
 
   * description: get all columns (including data types) of a table
   * created: 9/19/2014
@@ -76,7 +75,7 @@ tableColumns <- dbGetQuery(con, sql)
 View(tableColumns)
 </code>
 
-==== A simple query ====
+#### A simple query 
 
   * description: sample query
   * created: 9/19/2014
