@@ -1,7 +1,7 @@
-###Remember: using the RPostgreSQL library, commands will generally look like:
-#####* dbSendQuery(connection, "your sql statement") -- for commands that DON'T bring back data 
-#####* dbGetQuery(connection, "your sql statement") -- for commands that DO bring back data 
-####The examples here go in to the "your sql statement" part
+####Remember: using the RPostgreSQL library, commands will generally look like:
+######* dbSendQuery(connection, "your sql statement") -- for commands that DON'T bring back data 
+######* dbGetQuery(connection, "your sql statement") -- for commands that DO bring back data 
+#####The examples here go in to the "your sql statement" part
 
 ####Create a table named "customers" with three columns
     create table customers (customer_no integer, first_name text, last_name text)
