@@ -31,6 +31,7 @@
 ```
   - Once installed, open PuTTY.
   - Under "Host Name" you'll enter "yourUserName@sdal.fivehokies.com", port should already be 22.  
+![putty hostname](putty_hostname.png)
 {{:data:putty_hostname.png?200|}}
   - Now, on the left PuTTY menu, go to Connection -> SSH -> Tunnels.
   - Once there you will enter "8787" into "Source port", and "localhost:8787" into "Destination".
