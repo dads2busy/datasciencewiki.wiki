@@ -268,7 +268,7 @@ ggplot(geodat.df, aes(long,lat,group=group, fill=qt)) + # the data
 spplot(geodat, "snap")
 ```
 
-{{:r:gis_unnamed-chunk-12-1.png}} 
+![](images/gis_unnamed-chunk-12-1.png)
 
 ```r
 ## this is ugly, let's chose our own colors
