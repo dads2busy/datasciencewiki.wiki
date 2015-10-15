@@ -1,4 +1,4 @@
-{{:sys:screen_shot_2015-09-08_at_10.43.29_am.png?600|}}
+![](images/screen_shot_2015-09-08_at_10.43.29_am.png?600|)
 
 #Data Profiling – Quality
 === Does the data correctly represent the real-world construct to which it refers? ===
