@@ -1,3 +1,5 @@
+<div id="table-wrapper" style="position:relative">
+  <div id="table-scroll" style="overflow:auto">
 <table width="954" cellpadding="4" cellspacing="0" style="page-break-before: always"><colgroup><col width="315"> <col width="310"> <col width="303"></colgroup>
 
 <tbody>
@@ -257,5 +259,7 @@
 </tbody>
 
 </table>
+</div>
+</div>
 
 <font size="2" style="font-size: 11pt">Following profiling, the next issues to be addressed are issues of ontology selection/creation and dataset linkage.</font>
