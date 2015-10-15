@@ -96,7 +96,7 @@ geodat <- geodat[order(geodat$GEOID), ]
 plot(geodat)
 ```
 
-{{:r:gis_unnamed-chunk-6-1.png}} 
+![](images/gis_unnamed-chunk-6-1.png)
 
 ### ACS Data
 
@@ -140,7 +140,7 @@ geodat@data <- mdat
 plot(geodat)
 ```
 
-{{:r:gis_unnamed-chunk-8-1.png}} 
+![](images/gis_unnamed-chunk-8-1.png)
 
 
 Need to tell it to plot with specific variables and colors
@@ -155,7 +155,7 @@ Need to tell it to plot with specific variables and colors
 display.brewer.all(type = "seq")
 ```
 
-{{:r:gis_unnamed-chunk-9-1.png}} 
+![](images/gis_unnamed-chunk-9-1.png) 
 
 
 ```r
@@ -204,7 +204,7 @@ legend(-77.03, 38.86, c("Census Block Group", "Virginia Tech"), lty = c(1, -1),
     bty = "n", xpd = TRUE)
 ```
 
-{{:r:gis_unnamed-chunk-10-1.png}} 
+![](images/gis_unnamed-chunk-10-1.png)
 
 
 
@@ -214,7 +214,7 @@ legend(-77.03, 38.86, c("Census Block Group", "Virginia Tech"), lty = c(1, -1),
 spplot(geodat,"snap")
 ```
 
-{{:r:gis_unnamed-chunk-11-1.png}} 
+![](images/gis_unnamed-chunk-11-1.png)
 
 ```r
 ##this is ugly, let's chose our own colors
@@ -225,7 +225,7 @@ pal <- brewer.pal(7, "OrRd")  # select 7 colors from the palette OrRd
 spplot(geodat, "snap", col.regions = pal, cuts = 6)
 ```
 
-{{:r:gis_unnamed-chunk-11-2.png}} 
+![](images/gis_unnamed-chunk-11-2.png)
 
 ```r
 # ggplot and hexbins ------------------------------------------------------
@@ -258,7 +258,7 @@ ggplot(geodat.df, aes(long,lat,group=group, fill=qt)) + # the data
   coord_equal()
 ```
 
-{{:r:gis_unnamed-chunk-11-3.png}} 
+![](images/gis_unnamed-chunk-11-3.png)
 
 
 
@@ -279,7 +279,7 @@ pal <- brewer.pal(7, "OrRd")  # select 7 colors from the palette OrRd
 spplot(geodat, "snap", col.regions = pal, cuts = 6)
 ```
 
-{{:r:gis_unnamed-chunk-12-2.png}} 
+![](images/gis_unnamed-chunk-12-2.png)
 
 ```r
 # ggplot and hexbins ------------------------------------------------------
@@ -315,7 +315,7 @@ ggplot(geodat.df, aes(long, lat, group = group, fill = qt)) +
   coord_equal()
 ```
 
-{{:r:gis_unnamed-chunk-13-1.png}} 
+![](images/gis_unnamed-chunk-13-1.png)
 
 
 
@@ -348,13 +348,13 @@ philly <- readShapePoly("Data/Philly2/Philly2.shp")
 spplot(philly) # sp plot (general)
 ```
 
-{{:r:gis_unnamed-chunk-14-1.png}} 
+![](images/gis_unnamed-chunk-14-1.png)
 
 ```r
 spplot(philly, c("HOMIC_R", "PCT_COL")) # Just those
 ```
 
-{{:r:gis_unnamed-chunk-14-2.png}} 
+![](images/gis_unnamed-chunk-14-2.png)
 
 ```r
 # Using color.brewer
@@ -362,7 +362,7 @@ pal <- brewer.pal(7, "OrRd")  # we select 7 colors from the palette
 spplot(philly, "HOMIC_R", col.regions = pal, cuts = 6)
 ```
 
-{{:r:gis_unnamed-chunk-14-3.png}} 
+![](images/gis_unnamed-chunk-14-3.png)
 
 ```r
 # ggplot hexbins ------------------------------------------------------
@@ -401,7 +401,7 @@ ggplot(homicides, aes(POINT_X, POINT_Y)) +
     scale_fill_gradientn(colours = c("white", "red"), name = "Frequency")
 ```
 
-{{:r:gis_unnamed-chunk-14-4.png}} 
+![](images/gis_unnamed-chunk-14-4.png)
 
 ```r
 # ggplot ------------------------------------------------------
@@ -430,7 +430,7 @@ ggplot(philly.df, aes(long,lat,group=group, fill=qt)) + # the data
   coord_equal()
 ```
 
-{{:r:gis_unnamed-chunk-14-5.png}} 
+![](images/gis_unnamed-chunk-14-5.png)
 
 ```r
 # Event Data with Coordinates ---------------------------------------------
@@ -440,7 +440,7 @@ phBasemap <- get_map(location="Philadelphia, PA", zoom=12, maptype = 'satellite'
 ggmap(phBasemap)
 ```
 
-{{:r:gis_unnamed-chunk-14-6.png}} 
+![](images/gis_unnamed-chunk-14-6.png)
 
 ```r
 # Try out these different backgrounds (see library information)
@@ -471,7 +471,7 @@ ggmap(phBasemap) +
   theme(legend.position="none")
 ```
 
-{{:r:gis_unnamed-chunk-14-7.png}} 
+![](images/gis_unnamed-chunk-14-7.png)
 
 
 
@@ -508,4 +508,4 @@ ggmap(map_us, legend = "bottomright", extent = "device") + geom_point(data = cit
     high = "red") + scale_size_continuous(range = c(4, 12))
 ```
 
-{{:r:gis_unnamed-chunk-15-1.png}} 
+![](images/gis_unnamed-chunk-15-1.png)
