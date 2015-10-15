@@ -1,3 +1,4 @@
+<span>
 <html>
 <head>
 	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
@@ -286,3 +287,4 @@ profiling, the next issues to be addressed are issues of ontology
 selection/creation and dataset linkage.</font></p>
 </body>
 </html>
+</span>
