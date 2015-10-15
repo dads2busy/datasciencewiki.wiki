@@ -77,7 +77,7 @@ geodat <- readShapePoly("Data/Block Group/tl_2014_51_bg.shp", proj4string = CRS(
 plot(geodat)
 ```
 
-{{:r:gis_unnamed-chunk-4-1.png}} 
+![](images/gis_unnamed-chunk-4-1.png)
 
 
 
