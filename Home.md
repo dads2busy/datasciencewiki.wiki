@@ -1,3 +1,3 @@
 # SDAL Data Wiki
-![](images/datascientistjobdescriptions.jpg?nolink)
+![](images/datascientistjobdescriptions.jpg)
 
