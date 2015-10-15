@@ -110,7 +110,7 @@ e.g. most commonly an issue when dealing with dates and times
 ####Dealing with Regulatory Heterogeneity impediments to linkage ( e.g. FERPA, HIPAA, State Laws, Local Interpretations)
 
 # Data Exploration
-![](images/:screen_shot_2015-09-08_at_11.30.44_am.png?nolink&300)
+![](images/screen_shot_2015-09-08_at_11.30.44_am.png?nolink&300)
   * Descriptive summaries of the data
   * Visualizations of the data
   * Searching for patterns and/or inconsistencies in the data
