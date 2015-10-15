@@ -1,4 +1,1 @@
-Sidebar
-
-* one
-* two
+[[TOC]]
