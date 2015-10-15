@@ -101,16 +101,16 @@ e.g. most commonly an issue when dealing with dates and times
 ###Restructuring
 
 # Data Linkage
-{{:sys:screen_shot_2015-09-08_at_11.26.24_am.png?nolink&100 |}}
+![](images/screen_shot_2015-09-08_at_11.26.24_am.png?nolink&100 |)
 ## Ontology Selection & Alignment
 ####Dealing with Semantic Heterogeneity - differences in meaning, interpretation, or intended use of data
-{{:sys:screen_shot_2015-09-08_at_11.26.33_am.png?nolink&100 |}}
+![](images/screen_shot_2015-09-08_at_11.26.33_am.png?nolink&100 |)
 ## Entity Resolution
 ####Ensuring linkage between differently sourced data is accurate (enough)
 ####Dealing with Regulatory Heterogeneity impediments to linkage ( e.g. FERPA, HIPAA, State Laws, Local Interpretations)
 
 # Data Exploration
-{{:sys:screen_shot_2015-09-08_at_11.30.44_am.png?nolink&300 |}}
+![](images/:screen_shot_2015-09-08_at_11.30.44_am.png?nolink&300 |)
   * Descriptive summaries of the data
   * Visualizations of the data
   * Searching for patterns and/or inconsistencies in the data
