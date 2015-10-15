@@ -1,0 +1,151 @@
+## Subset of data frame
+### Keeping/dropping columns by name
+Taken from [here](http://stackoverflow.com/questions/5234117/how-to-drop-columns-by-name-in-a-data-frame) and [here](http://stackoverflow.com/questions/4605206/drop-columns-r-data-frame)
+
+```r
+# Creating the data frame
+fname <- c('Bob', 'Sally', 'John', 'Jane')
+lname <- c('Dole', 'Doe', 'Doe', 'Smith')
+age <- c(32, 24, 28, 25)
+df <- data.frame(fname, lname, age)
+df
+```
+
+```
+##   fname lname age
+## 1   Bob  Dole  32
+## 2 Sally   Doe  24
+## 3  John   Doe  28
+## 4  Jane Smith  25
+```
+
+
+```r
+# keeping columns by name
+keep <- c('fname', 'age')
+df[, names(df) %in% keep]
+```
+
+```
+##   fname age
+## 1   Bob  32
+## 2 Sally  24
+## 3  John  28
+## 4  Jane  25
+```
+
+
+```r
+# dropping columns by name
+drop <- c('lname')
+df[, !(names(df) %in% drop)]
+```
+
+```
+##   fname age
+## 1   Bob  32
+## 2 Sally  24
+## 3  John  28
+## 4  Jane  25
+```
+
+### Work on a subset of data frame using regular expression
+Sometimes you want to do some kind of calculation or munge on a aubset of a data frame.  For example, survey data might be coded q1a - q1k and you want to average the values, sum the values, look at the values, etc...
+
+
+```r
+# Create a data frame
+q13 <- c(1:5)
+q14a <- c(2:6)
+q14b <- c(3:7)
+q14c <- c(4:8)
+q14z <- c(5:9)
+df <- data.frame(q13, q14a, q14b, q14c, q14z)
+df
+```
+
+```
+##   q13 q14a q14b q14c q14z
+## 1   1    2    3    4    5
+## 2   2    3    4    5    6
+## 3   3    4    5    6    7
+## 4   4    5    6    7    8
+## 5   5    6    7    8    9
+```
+
+
+```r
+# regular expresstion for only sum q14a - q14c, do not include q14z
+q14pattern <- '^q14[a-cA-C]'
+
+# search the column names for a pattern match, return vector of column indices
+q14columns <- grep(pattern = q14pattern, x = names(df))
+
+# do something with the subset data, here I am summing the rows
+df$q14.sum <- rowSums(x = df[, q14columns])
+df
+```
+
+```
+##   q13 q14a q14b q14c q14z q14.sum
+## 1   1    2    3    4    5       9
+## 2   2    3    4    5    6      12
+## 3   3    4    5    6    7      15
+## 4   4    5    6    7    8      18
+## 5   5    6    7    8    9      21
+```
+
+We can also do a similar process to only look at the q14 variables
+
+```r
+q14patternAll <- '^q14'
+q14columnsAll <- grep(pattern = q14patternAll, x = names(df))
+head(df[, q14columnsAll], n = 2)
+```
+
+```
+##   q14a q14b q14c q14z q14.sum
+## 1    2    3    4    5       9
+## 2    3    4    5    6      12
+```
+
+## Arrange data frame columns
+### Re-odering columns without specfying all of them
+When working with datasets with many columns, sometimes you just want to have
+the key row identification variables together and in the beginning.  For example
+if you are dealing with patient data, you may want the `id`, `dob`, and `gender`
+as the first 3 rows, respectively, and not in arbitrary column positions in the data
+
+To arrange columns by specfying all of them and/or just a subset, please see the
+[cookbook](http://www.cookbook-r.com/Manipulating_data/Reordering_the_columns_in_a_data_frame/)
+link and the 
+[dplyr vignette on `select()`](http://cran.rstudio.com/web/packages/dplyr/vignettes/introduction.html)
+
+```r
+# Create a dataframe example
+df <- as.data.frame(matrix(c(1:20), ncol=10))
+names(df)[c(3, 5, 7)] <- c("gender", "id", "dob")
+df
+```
+
+```
+##   V1 V2 gender V4 id V6 dob V8 V9 V10
+## 1  1  3      5  7  9 11  13 15 17  19
+## 2  2  4      6  8 10 12  14 16 18  20
+```
+
+
+```r
+# we want to bring "id", "dob", and "gender" to the beginning, and keep
+# everything else the way it is
+toBeginning <- c("id", "dob", "gender")
+df <- cbind(df[, toBeginning],
+            df[, !names(df) %in% toBeginning])
+df
+```
+
+```
+##   id dob gender V1 V2 V4 V6 V8 V9 V10
+## 1  9  13      5  1  3  7 11 15 17  19
+## 2 10  14      6  2  4  8 12 16 18  20
+```
